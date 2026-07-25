@@ -3,9 +3,7 @@ clc
 format long
 mu=398600;
 
-% -----------------------------
 % Definizioni Orbita Iniziale
-% -----------------------------
 x_0=-754.0979;
 y_0=-8431.0504;
 z_0=-4898.8163;
@@ -17,9 +15,7 @@ dth=pi/360;
 % Conversione in elementi Kepleriani
 [a_i,e_i,i_i,Omega_i,omega_i,theta_0]=perifocal_to_keplerian_parameters(x_0,y_0,z_0,vx_0,vy_0,vz_0);
 
-% -----------------------------
 % Definizioni Orbita Finale
-% -----------------------------
 a_f=15620;
 e_f=0.25;
 i_f=0.5212;
@@ -111,12 +107,10 @@ t_totale=(delta_t_01+t_t+delta_t_23);
 delta_v_totale=delta_v1+delta_v2;
 
 %% RISULTATI E OUTPUT
-fprintf('---------------------------------------------------\n');
-fprintf('RISULTATI TRASFERIMENTO DIRETTO (BITANGENTE + CAMBIO PIANO)\n');
-fprintf('---------------------------------------------------\n');
+fprintf('Risultati trasferimento diretto (bitangente + cambio piano)\n');
 fprintf('DV Totale: %.4f km/s\n', delta_v_totale);
 fprintf('Tempo di Volo Totale: %.2f ore (%.2f giorni)\n', t_totale/3600, t_totale/(3600*24));
-fprintf('\n--- Contributi Delta-V ---\n');
+fprintf('\n Contributi Delta V \n');
 fprintf('DV 1 (Initial Burn): %.4f km/s\n', delta_v1);
 fprintf('DV 2 (Final Burn + Plane Change): %.4f km/s\n', delta_v2);
 
@@ -127,7 +121,6 @@ g0 = 9.81 / 1000; % [km/s^2]
 p_carburante=1-exp(-(delta_v_totale)/(Isp*g0));
 fprintf('---------------------------------------------------\n');
 fprintf('Percentuale di massa di carburante richiesta (Isp=300s): %.2f%%\n', p_carburante * 100);
-fprintf('---------------------------------------------------\n');
 
 
 %% PLOTTING
